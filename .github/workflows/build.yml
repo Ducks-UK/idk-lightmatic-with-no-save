@@ -30,5 +30,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: litematica-save-guard-26.3
-          path: build/output/litematica-fabric-26.3-0.29.2-save-guard.jar
+          path: |
+            build/output/litematica-fabric-26.3-0.29.2-save-guard.jar
+            client-config/reflex.json
           if-no-files-found: error
