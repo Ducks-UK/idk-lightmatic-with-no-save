@@ -1,8 +1,8 @@
 # idk Lightmatic With No Save
 
-A small client-side patch for Litematica Fabric 0.29.2 on Minecraft 26.3.
+A small client-side patch for Litematica Fabric 0.29.2 on Minecraft 26.3. It appears in Mod Menu as **LitematicaNoSave**, authored by **Masa & Ducks_UK**.
 
-The Save Schematic button is hidden and schematic-save entrypoints are blocked while connected to a remote multiplayer server or while holding a stick in either hand. Singleplayer saving remains available when no stick is held. The built jar overlays a large red X on Litematica's icon and identifies `masa` and `Ducks-UK` in its author metadata.
+The Save Schematic button is hidden and schematic-save entrypoints are blocked while connected to a remote multiplayer server or while holding a stick in either hand. Singleplayer saving remains available when no stick is held. The built jar overlays a large red X on Litematica's icon.
 
 ## Hide the Reflex metrics overlay
 

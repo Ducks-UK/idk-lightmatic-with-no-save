@@ -18,6 +18,8 @@ CLIENT_MIXINS = (
     "server.SaveSchematicListenerMixin",
     "server.ReflexMetricsMixin",
 )
+MOD_DISPLAY_NAME = "LitematicaNoSave"
+MOD_AUTHORS = ["Masa & Ducks_UK"]
 ICON_ENTRY = "assets/litematica/icon.png"
 
 
@@ -59,13 +61,10 @@ def main():
             fail("Expected Litematica version 0.29.2")
         if mod.get("depends", {}).get("minecraft") != ">=26.3 <26.4":
             fail("Expected the Minecraft 26.3 build")
-        authors = mod.setdefault("authors", [])
-        if not isinstance(authors, list):
+        if not isinstance(mod.get("authors", []), list):
             fail("Expected the mod authors field to be a list")
-        if "masa" not in authors:
-            authors.append("masa")
-        if "Ducks-UK" not in authors:
-            authors.append("Ducks-UK")
+        mod["name"] = MOD_DISPLAY_NAME
+        mod["authors"] = MOD_AUTHORS
 
         config = json.loads(original.read("mixins.litematica.json"))
         if not isinstance(config.get("client"), list):
@@ -98,6 +97,9 @@ def main():
         output_config = json.loads(patched.read("mixins.litematica.json"))
         if not set(CLIENT_MIXINS).issubset(set(output_config["client"])):
             fail("Patched mixin configuration is incomplete")
+        output_mod = json.loads(patched.read("fabric.mod.json"))
+        if output_mod.get("name") != MOD_DISPLAY_NAME or output_mod.get("authors") != MOD_AUTHORS:
+            fail("Patched mod display name or authors are incorrect")
 
 
 if __name__ == "__main__":
