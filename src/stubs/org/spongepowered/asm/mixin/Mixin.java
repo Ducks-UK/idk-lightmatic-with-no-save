@@ -11,4 +11,5 @@ public @interface Mixin
 {
     String[] targets() default {};
     Class<?>[] value() default {};
+    boolean remap() default true;
 }

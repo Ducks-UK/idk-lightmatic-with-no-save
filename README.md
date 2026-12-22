@@ -6,7 +6,7 @@ The Save Schematic button is hidden and schematic-save entrypoints are blocked w
 
 ## Hide the Reflex metrics overlay
 
-The `[Reflex Pipeline]` overlay is from the separate Minecraft-Reflex mod, not Litematica. To hide it, set `showLatencyMetrics` to `false` in the Dawn instance's `config/reflex.json`. A minimal preset is included at [`client-config/reflex.json`](client-config/reflex.json); merge that setting into an existing config to preserve your other Reflex options. Restart the game after changing the config.
+The `[Reflex Pipeline]` overlay is produced by the separate Minecraft-Reflex mod. When both mods are installed, this patch suppresses its live-metrics display while leaving Reflex's frame pacing and latency features enabled. The integration is optional and has no effect when Minecraft-Reflex is absent. If using Minecraft-Reflex without this patched Litematica jar, set `showLatencyMetrics` to `false` in the Dawn instance's `config/reflex.json`; a minimal preset is included at [`client-config/reflex.json`](client-config/reflex.json).
 
 The build downloads the exact upstream Modrinth jar, verifies its SHA-256, confirms the injected method signatures against that jar, compiles the patch mixins with Java 25, and packages a patched jar. The compile-only API stubs under `src/stubs` are not included in the output.
 

@@ -10,11 +10,13 @@ PATCH_CLASSES = (
     "fi/dy/masa/litematica/mixin/server/SaveSchematicButtonMixin.class",
     "fi/dy/masa/litematica/mixin/server/SaveSchematicEntryPointsMixin.class",
     "fi/dy/masa/litematica/mixin/server/SaveSchematicListenerMixin.class",
+    "fi/dy/masa/litematica/mixin/server/ReflexMetricsMixin.class",
 )
 CLIENT_MIXINS = (
     "server.SaveSchematicButtonMixin",
     "server.SaveSchematicEntryPointsMixin",
     "server.SaveSchematicListenerMixin",
+    "server.ReflexMetricsMixin",
 )
 ICON_ENTRY = "assets/litematica/icon.png"
 
