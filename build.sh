@@ -27,6 +27,13 @@ find src/test -name '*.java' -print0 |
 
 java -classpath "build/test-classes:build/classes:build/stubs" \
     fi.dy.masa.litematica.mixin.server.SaveRestrictionTest
+java -classpath "build/test-classes:build/classes:build/stubs" \
+    fi.dy.masa.litematica.mixin.server.MixinContractTest
 
-python3 tools/package_jar.py "$source_jar" build/classes "$output_jar"
+javac --release 25 -d build/test-classes tools/OverlayIcon.java
+java -Djava.awt.headless=true -classpath build/test-classes \
+    OverlayIcon "$source_jar" build/patch/assets/litematica/icon.png
+
+python3 tools/package_jar.py "$source_jar" build/classes \
+    build/patch/assets/litematica/icon.png "$output_jar"
 printf 'Built %s\n' "$output_jar"

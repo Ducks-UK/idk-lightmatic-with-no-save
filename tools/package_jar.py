@@ -16,6 +16,7 @@ CLIENT_MIXINS = (
     "server.SaveSchematicEntryPointsMixin",
     "server.SaveSchematicListenerMixin",
 )
+ICON_ENTRY = "assets/litematica/icon.png"
 
 
 def fail(message):
@@ -23,14 +24,17 @@ def fail(message):
 
 
 def main():
-    if len(sys.argv) != 4:
-        fail("Usage: package_jar.py INPUT.jar CLASS_DIR OUTPUT.jar")
+    if len(sys.argv) != 5:
+        fail("Usage: package_jar.py INPUT.jar CLASS_DIR ICON.png OUTPUT.jar")
 
     source = Path(sys.argv[1])
     class_dir = Path(sys.argv[2])
-    output = Path(sys.argv[3])
+    icon = Path(sys.argv[3])
+    output = Path(sys.argv[4])
     if not source.is_file():
         fail(f"Input jar not found: {source}")
+    if not icon.is_file():
+        fail(f"Overlay icon not found: {icon}")
     if source.resolve() == output.resolve():
         fail("Output jar must not overwrite the input jar")
 
@@ -53,6 +57,13 @@ def main():
             fail("Expected Litematica version 0.29.2")
         if mod.get("depends", {}).get("minecraft") != ">=26.3 <26.4":
             fail("Expected the Minecraft 26.3 build")
+        authors = mod.setdefault("authors", [])
+        if not isinstance(authors, list):
+            fail("Expected the mod authors field to be a list")
+        if "masa" not in authors:
+            authors.append("masa")
+        if "Ducks-UK" not in authors:
+            authors.append("Ducks-UK")
 
         config = json.loads(original.read("mixins.litematica.json"))
         if not isinstance(config.get("client"), list):
@@ -64,7 +75,11 @@ def main():
         with ZipFile(output, "w") as patched:
             for entry in original.infolist():
                 contents = original.read(entry.filename)
-                if entry.filename == "mixins.litematica.json":
+                if entry.filename == "fabric.mod.json":
+                    contents = (json.dumps(mod, indent=4) + "\n").encode()
+                elif entry.filename == ICON_ENTRY:
+                    contents = icon.read_bytes()
+                elif entry.filename == "mixins.litematica.json":
                     contents = (json.dumps(config, indent=4) + "\n").encode()
                 patched.writestr(entry, contents)
 
