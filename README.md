@@ -1,21 +1,32 @@
-# idk Lightmatic With No Save
+LitematicaNoSave
+A modified fork of Litematica 0.29.2 for Fabric 26.3, originally created by Masa, with the NoSave modifications created by Ducks_UK.
 
-A small client-side patch for Litematica Fabric 0.29.2 on Minecraft 26.3. It appears in Mod Menu as **LitematicaNoSave**, authored by **Masa & Ducks_UK**.
+LitematicaNoSave retains the original features of Litematica while introducing restrictions on schematic saving:
 
-The Save Schematic button is hidden and schematic-save entrypoints are blocked while connected to a remote multiplayer server or while holding a stick in either hand. Singleplayer saving remains available when no stick is held. The built jar overlays a large red X on Litematica's icon.
+Multiplayer: Schematic saving is disabled whenever you are connected to a multiplayer server.
+Also you cant use it in singleplayer. Trying to fix it but idk
+The Save Schematic button is hidden or disabled whenever either restriction applies. All other schematic-saving methods, shortcuts and actions are also blocked under these conditions.
 
-## Hide the Reflex metrics overlay
+This fork is intended for server owners and fair-play modpacks. It helps prevent players from exporting entire chunks or structures from multiplayer worlds for later examination, X-ray-style analysis, or large-scale duplication elsewhere.
 
-The `[Reflex Pipeline]` overlay is produced by the separate Minecraft-Reflex mod. When both mods are installed, this patch suppresses its live-metrics display while leaving Reflex's frame pacing and latency features enabled. The integration is optional and has no effect when Minecraft-Reflex is absent. If using Minecraft-Reflex without this patched Litematica jar, set `showLatencyMetrics` to `false` in the Dawn instance's `config/reflex.json`; a minimal preset is included at [`client-config/reflex.json`](client-config/reflex.json).
+Original Mod: Litematica by Masa
+NoSave Fork Creator: Ducks_UK
+Base Version: Litematica 0.29.2
+Minecraft Version: Fabric 26.3
 
-The build downloads the exact upstream Modrinth jar, verifies its SHA-256, confirms the injected method signatures against that jar, compiles the patch mixins with Java 25, and packages a patched jar. The compile-only API stubs under `src/stubs` are not included in the output.
+PS: Masa idk this is my 1st mod kinda emmm pls dont take this down XD
 
-## Build
+Credits & Acknowledgements
+A huge thank you to Masa for creating the original Litematica mod.
 
-Requires Java 25 and Python 3. Run:
+LitematicaNoSave is a modified fork of Litematica 0.29.2, originally developed by Masa. This project would not exist without their hard work and contribution to the Minecraft modding community.
 
-```sh
-./build.sh path/to/litematica-fabric-26.3-0.29.2.jar
-```
+All original Litematica features and code remain credited to their original creator, with my modifications focused on restricting schematic saving.
 
-The patched jar is written to `build/output/`. The GitHub Actions workflow downloads and verifies the upstream jar, runs the same build and tests, then uploads the patched jar as a workflow artifact.
+Original Mod: Litematica
+Original Creator: Masa
+Fork & NoSave Modifications: Ducks_UK
+
+Please support the original creator and check out the original Litematica project!
+
+-LitematicaNoSave Team
